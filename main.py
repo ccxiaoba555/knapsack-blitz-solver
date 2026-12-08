@@ -45,7 +45,7 @@ def dp_val(items, V, W):
 def _subsets(half, W):
     L = [(0, 0)]
     for w, v in half:
-        L += [(a + w, b + v) for a, b in L if a + w <= W]
+        L += [(nw, b + v) for a, b in L if (nw := a + w) <= W]
     return L
 
 
